@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="西語単語帳">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1b4965">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231b4965'/%3E%3Crect x='22' y='26' width='136' height='12' rx='6' fill='%23c85a32'/%3E%3Crect x='22' y='142' width='136' height='12' rx='6' fill='%23f59e0b'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='64' fill='%23ffffff'%3EES%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231b4965'/%3E%3Crect x='22' y='26' width='136' height='12' rx='6' fill='%23c85a32'/%3E%3Crect x='22' y='142' width='136' height='12' rx='6' fill='%23f59e0b'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='64' fill='%23ffffff'%3EES%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E8%AA%9E%E5%8D%98%E8%AA%9E%E5%B8%B3%20%C2%A1Buen%20camino%21%201%22%2C%20%22short_name%22%3A%20%22%E8%A5%BF%E8%AA%9E%E5%8D%98%E8%AA%9E%E5%B8%B3%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f4f7fb%22%2C%20%22theme_color%22%3A%20%22%231b4965%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20180%20180%27%253E%253Crect%20width%3D%27180%27%20height%3D%27180%27%20rx%3D%2738%27%20fill%3D%27%25231b4965%27/%253E%253Crect%20x%3D%2722%27%20y%3D%2726%27%20width%3D%27136%27%20height%3D%2712%27%20rx%3D%276%27%20fill%3D%27%2523c85a32%27/%253E%253Crect%20x%3D%2722%27%20y%3D%27142%27%20width%3D%27136%27%20height%3D%2712%27%20rx%3D%276%27%20fill%3D%27%2523f59e0b%27/%253E%253Ctext%20x%3D%2790%27%20y%3D%27108%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27800%27%20font-size%3D%2764%27%20fill%3D%27%2523ffffff%27%253EES%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22180x180%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
+  <title>西語単語帳｜¡Buen camino! 1（347語）</title>
+  <style>
+    :root {
+      --primary: #1b4965;
+      --primary-dark: #13344a;
+      --accent: #c85a32;
+      --green: #0f766e;
+      --green-bg: #ecfdf5;
+      --red: #be123c;
+      --red-bg: #fff1f2;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --border: #d8e2ec;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Inter", sans-serif;
+      min-height: 100dvh;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top, 10px) 14px calc(env(safe-area-inset-bottom, 14px) + 16px);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      gap: 12px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .top-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+    .icon-btn.primary-outline {
+      border-color: var(--primary);
+      background: #e8f1f5;
+    }
+
+    /* Progress strip */
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .progress-row strong { color: var(--primary); font-size: 13px; }
+    .bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--green));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* Main Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 12px;
+      gap: 3px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Filters */
+    .deck-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .pill span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .sub-select {
+      flex: 1 1 135px;
+      min-width: 120px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-btn.on {
+      background: #fdf1ec;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Study Stage */
+    .study-view {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+    .session-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    .card-scene {
+      perspective: 1000px;
+      width: 100%;
+      flex: 1;
+      min-height: 290px;
+      max-height: 390px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .flashcard {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: #fcfdff;
+      border-color: #bfd4e4;
+    }
+
+    .face-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #e8f1f5;
+      color: var(--primary);
+    }
+    .tag.les-tag {
+      background: #fdf1ec;
+      color: var(--accent);
+    }
+    .status-dot {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    .status-dot.mastered { background: var(--green-bg); color: var(--green); }
+    .status-dot.review { background: var(--red-bg); color: var(--red); }
+    .status-dot.new { background: #f1f5f9; color: var(--muted); }
+
+    .face-center {
+      text-align: center;
+      padding: 12px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .main-word {
+      font-size: clamp(22px, 6vw, 30px);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .back .main-word {
+      font-size: clamp(19px, 5vw, 25px);
+      color: var(--primary);
+    }
+    .sub-word {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .note-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      max-width: 100%;
+    }
+    .speak-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--primary);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .speak-btn:active { background: #e2e8f0; }
+
+    .face-bottom {
+      text-align: center;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* Action Buttons */
+    .action-bar {
+      display: grid;
+      grid-template-columns: 56px 1fr 1fr;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .act-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease;
+    }
+    .act-btn:active { transform: scale(0.97); }
+    .btn-prev {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .btn-again {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1.5px solid #fecdd3;
+    }
+    .btn-good {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    /* Empty / Complete Card */
+    .state-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .state-card h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .state-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .state-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .solid-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .solid-btn.secondary {
+      background: #e8f1f5;
+      color: var(--primary);
+    }
+
+    /* List View */
+    .list-view {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-row {
+      display: flex;
+      gap: 6px;
+    }
+    .search-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .list-items {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 62dvh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .list-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .list-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .list-es {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .list-ja {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .list-note {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .list-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mini-audio {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .mini-status {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-status.mastered { background: var(--green-bg); color: var(--green); }
+    .mini-status.review { background: var(--red-bg); color: var(--red); }
+    .mini-status.new { background: #f1f5f9; color: var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--card);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .modal-box h3 {
+      margin: 0 0 10px 0;
+      font-size: 17px;
+      color: var(--primary);
+    }
+    .modal-box p, .modal-box li {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .modal-box ol {
+      margin: 6px 0 12px 0;
+      padding-left: 20px;
+    }
+    .os-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .os-title {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">ES</div>
+        <div>
+          <div class="brand-title">西語単語帳</div>
+          <div class="brand-sub">¡Buen camino! 1（347語）</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnInstallGuide" class="icon-btn primary-outline" type="button">ホーム画面に追加</button>
+        <button id="btnResetOpen" class="icon-btn" type="button">リセット</button>
+      </div>
+    </header>
+
+    <section class="progress-card" aria-label="学習進捗">
+      <div class="progress-row">
+        <span>全体の習得率：<strong id="masteredCount">0 / 347</strong></span>
+        <span id="masteredPct">0%</span>
+      </div>
+      <div class="bar-track"><div id="progressFill" class="bar-fill"></div></div>
+    </section>
+
+    <nav class="mode-tabs" aria-label="表示切替">
+      <button id="tabStudy" class="mode-tab active" type="button">カード学習</button>
+      <button id="tabList" class="mode-tab" type="button">一覧・検索</button>
+    </nav>
+
+    <div class="deck-pills" role="group" aria-label="単語帳選択">
+      <button class="pill active" data-deck="all" type="button">すべて<span id="cntAll">347</span></button>
+      <button class="pill" data-deck="vocab" type="button">L7〜11<span id="cntVocab">224</span></button>
+      <button class="pill" data-deck="verbs" type="button">動詞<span id="cntVerbs">123</span></button>
+      <button class="pill" data-deck="review" type="button">要復習<span id="cntReview">0</span></button>
+    </div>
+
+    <div class="controls-row">
+      <select id="subFilter" class="sub-select" aria-label="カテゴリ絞り込み"></select>
+      <button id="btnSprint" class="chip-btn" type="button">隙間10問</button>
+      <button id="btnSwap" class="chip-btn" type="button">西 → 日</button>
+      <button id="btnShuffle" class="chip-btn" type="button">シャッフル</button>
+    </div>
+
+    <!-- STUDY VIEW -->
+    <main id="studyView" class="study-view">
+      <div class="session-meta">
+        <span id="cardCounter">1 / 347</span>
+        <span id="sessionHint">タップで裏返す・左右スワイプ対応</span>
+      </div>
+
+      <div id="cardScene" class="card-scene">
+        <div id="flashcard" class="flashcard">
+          <div class="card-face front">
+            <div class="face-top">
+              <div class="tag-group">
+                <span id="frontSub" class="tag"></span>
+                <span id="frontLes" class="tag les-tag"></span>
+              </div>
+              <span id="frontStatus" class="status-dot new">未学習</span>
+            </div>
+            <div class="face-center">
+              <div id="frontWord" class="main-word"></div>
+              <button id="btnSpeakFront" class="speak-btn" type="button">🔊 発音を聴く</button>
+            </div>
+            <div class="face-bottom">タップ（または Space）で答えを表示</div>
+          </div>
+
+          <div class="card-face back">
+            <div class="face-top">
+              <div class="tag-group">
+                <span id="backSub" class="tag"></span>
+                <span id="backLes" class="tag les-tag"></span>
+              </div>
+              <span id="backStatus" class="status-dot new">未学習</span>
+            </div>
+            <div class="face-center">
+              <div id="backWord" class="main-word"></div>
+              <div id="backSubWord" class="sub-word"></div>
+              <div id="backNote" class="note-box"></div>
+              <button id="btnSpeakBack" class="speak-btn" type="button">🔊 発音を聴く</button>
+            </div>
+            <div class="face-bottom">「まだ」か「覚えた」を選んで次へ</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="completeCard" class="state-card hidden">
+        <h2 id="completeTitle">セット完了！</h2>
+        <p id="completeDesc"></p>
+        <div class="state-actions">
+          <button id="btnRetryReview" class="solid-btn" type="button">要復習だけ解く</button>
+          <button id="btnNextSprint" class="solid-btn secondary" type="button">もう1回やる</button>
+        </div>
+      </div>
+
+      <div id="actionBar" class="action-bar">
+        <button id="btnPrev" class="act-btn btn-prev" type="button" aria-label="前のカード">←</button>
+        <button id="btnAgain" class="act-btn btn-again" type="button">× まだ</button>
+        <button id="btnGood" class="act-btn btn-good" type="button">○ 覚えた</button>
+      </div>
+    </main>
+
+    <!-- LIST VIEW -->
+    <section id="listView" class="list-view hidden">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="スペイン語・日本語・補足で検索...">
+        <select id="statusFilter" class="sub-select" style="flex:0 0 96px; min-width:90px;" aria-label="習得状態">
+          <option value="all">すべて</option>
+          <option value="unmastered">未習得</option>
+          <option value="review">要復習</option>
+          <option value="mastered">覚えた</option>
+        </select>
+      </div>
+      <div id="listCount" class="session-meta"></div>
+      <div id="listItems" class="list-items"></div>
+    </section>
+  </div>
+
+  <!-- Home Screen Install Guide Modal -->
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-box">
+      <h3 id="installTitle">スマホのホーム画面に追加する方法</h3>
+      <div class="os-block">
+        <div class="os-title">iPhone（Safari）</div>
+        <ol>
+          <li>この画面を Safari で開きます（ダウンロードしたHTMLを「ファイル」またはブラウザで表示）。</li>
+          <li>画面下の共有ボタン（四角に上矢印）をタップします。</li>
+          <li>「ホーム画面に追加」→「追加」をタップするとアイコンが作成されます。</li>
+        </ol>
+      </div>
+      <div class="os-block">
+        <div class="os-title">Android（Chrome）</div>
+        <ol>
+          <li>この画面を Chrome で開きます。</li>
+          <li>右上のメニュー（︙）→「ホーム画面に追加」をタップします。</li>
+        </ol>
+      </div>
+      <p style="font-size:12px; color:#475569; margin:0;">※ 通信不要のオフライン設計なので、通学中の電車内など電波が弱い場所でも動作し、学習履歴も自動保存されます。</p>
+      <div class="modal-footer">
+        <button id="btnCloseInstall" class="solid-btn" type="button">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-box">
+      <h3 id="resetTitle">学習履歴をリセットしますか？</h3>
+      <p>すべてのカードの「覚えた」「要復習」記録が初期化されます。</p>
+      <div class="modal-footer">
+        <button id="btnCancelReset" class="solid-btn secondary" type="button">キャンセル</button>
+        <button id="btnConfirmReset" class="solid-btn" style="background:#be123c;" type="button">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const ALL_CARDS = [{"id": "v1", "deck": "vocab", "sub": "Lección 7", "es": "ser", "ja": "〜である（性質・職業・国籍・出身）", "note": "動詞（不規則）", "les": "L7"}, {"id": "v2", "deck": "vocab", "sub": "Lección 7", "es": "japonés / japonesa", "ja": "日本人（男／女）、日本の", "note": "名詞・形容詞", "les": "L7"}, {"id": "v3", "deck": "vocab", "sub": "Lección 7", "es": "colombiano / colombiana", "ja": "コロンビア人（男／女）", "note": "名詞・形容詞", "les": "L7"}, {"id": "v4", "deck": "vocab", "sub": "Lección 7", "es": "francés / francesa", "ja": "フランス人、フランスの", "note": "名詞・形容詞", "les": "L7"}, {"id": "v5", "deck": "vocab", "sub": "Lección 7", "es": "argentino / argentina", "ja": "アルゼンチン人、アルゼンチンの", "note": "名詞・形容詞", "les": "L7"}, {"id": "v6", "deck": "vocab", "sub": "Lección 7", "es": "¿Ah, sí?", "ja": "そうなの？", "note": "会話表現", "les": "L7"}, {"id": "v7", "deck": "vocab", "sub": "Lección 7", "es": "es que...", "ja": "実は…、というのは…", "note": "会話表現", "les": "L7"}, {"id": "v8", "deck": "vocab", "sub": "Lección 7", "es": "creo que...", "ja": "私は…と思う", "note": "会話表現", "les": "L7"}, {"id": "v9", "deck": "vocab", "sub": "Lección 7", "es": "enseñar", "ja": "教える、見せる", "note": "動詞（-ar）", "les": "L7"}, {"id": "v10", "deck": "vocab", "sub": "Lección 7", "es": "regalar", "ja": "プレゼントする", "note": "動詞（-ar）", "les": "L7"}, {"id": "v11", "deck": "vocab", "sub": "Lección 7", "es": "llevar", "ja": "身につけている、着ている", "note": "動詞（-ar）", "les": "L7"}, {"id": "v12", "deck": "vocab", "sub": "Lección 7", "es": "quién", "ja": "誰", "note": "疑問詞", "les": "L7"}, {"id": "v13", "deck": "vocab", "sub": "Lección 7", "es": "chico / chica", "ja": "男性・青年／女性", "note": "名詞", "les": "L7"}, {"id": "v14", "deck": "vocab", "sub": "Lección 7", "es": "esposo / esposa", "ja": "夫／妻", "note": "名詞", "les": "L7"}, {"id": "v15", "deck": "vocab", "sub": "Lección 7", "es": "hermano / hermana", "ja": "男きょうだい／女きょうだい", "note": "名詞", "les": "L7"}, {"id": "v16", "deck": "vocab", "sub": "Lección 7", "es": "profesión", "ja": "職業", "note": "女性名詞", "les": "L7"}, {"id": "v17", "deck": "vocab", "sub": "Lección 7", "es": "médico / médica", "ja": "医師", "note": "職業", "les": "L7"}, {"id": "v18", "deck": "vocab", "sub": "Lección 7", "es": "cocinero / cocinera", "ja": "料理人", "note": "職業", "les": "L7"}, {"id": "v19", "deck": "vocab", "sub": "Lección 7", "es": "enfermero / enfermera", "ja": "看護師", "note": "職業", "les": "L7"}, {"id": "v20", "deck": "vocab", "sub": "Lección 7", "es": "camarero / camarera", "ja": "ウェイター／ウェイトレス", "note": "職業", "les": "L7"}, {"id": "v21", "deck": "vocab", "sub": "Lección 7", "es": "estudiante", "ja": "学生（男女同形）", "note": "職業", "les": "L7"}, {"id": "v22", "deck": "vocab", "sub": "Lección 7", "es": "profesor / profesora", "ja": "先生、教授", "note": "職業", "les": "L7"}, {"id": "v23", "deck": "vocab", "sub": "Lección 7", "es": "bueno / buena", "ja": "良い（男単前では buen）", "note": "形容詞", "les": "L7"}, {"id": "v24", "deck": "vocab", "sub": "Lección 7", "es": "malo / mala", "ja": "悪い（男単前では mal）", "note": "形容詞", "les": "L7"}, {"id": "v25", "deck": "vocab", "sub": "Lección 7", "es": "guapo / guapa", "ja": "格好いい、美しい", "note": "形容詞", "les": "L7"}, {"id": "v26", "deck": "vocab", "sub": "Lección 7", "es": "simpático / simpática", "ja": "感じの良い、親切な", "note": "形容詞", "les": "L7"}, {"id": "v27", "deck": "vocab", "sub": "Lección 7", "es": "amable", "ja": "親切な（男女同形）", "note": "形容詞", "les": "L7"}, {"id": "v28", "deck": "vocab", "sub": "Lección 7", "es": "inteligente", "ja": "賢い、知的な（男女同形）", "note": "形容詞", "les": "L7"}, {"id": "v29", "deck": "vocab", "sub": "Lección 7", "es": "trabajador / trabajadora", "ja": "勤勉な、よく働く", "note": "形容詞", "les": "L7"}, {"id": "v30", "deck": "vocab", "sub": "Lección 7", "es": "alegre", "ja": "陽気な（男女同形）", "note": "形容詞", "les": "L7"}, {"id": "v31", "deck": "vocab", "sub": "Lección 7", "es": "importante", "ja": "重要な（男女同形）", "note": "形容詞", "les": "L7"}, {"id": "v32", "deck": "vocab", "sub": "Lección 7", "es": "famoso / famosa", "ja": "有名な", "note": "形容詞", "les": "L7"}, {"id": "v33", "deck": "vocab", "sub": "Lección 7", "es": "interesante", "ja": "面白い、興味深い（男女同形）", "note": "形容詞", "les": "L7"}, {"id": "v34", "deck": "vocab", "sub": "Lección 7", "es": "moderno / moderna", "ja": "現代的な、新しい", "note": "形容詞（⇔ antiguo）", "les": "L7"}, {"id": "v35", "deck": "vocab", "sub": "Lección 7", "es": "antiguo / antigua", "ja": "古い、昔の", "note": "形容詞（⇔ moderno）", "les": "L7"}, {"id": "v36", "deck": "vocab", "sub": "Lección 7", "es": "bonito / bonita", "ja": "きれいな、美しい", "note": "形容詞（⇔ feo）", "les": "L7"}, {"id": "v37", "deck": "vocab", "sub": "Lección 7", "es": "feo / fea", "ja": "醜い、不格好な", "note": "形容詞（⇔ bonito）", "les": "L7"}, {"id": "v38", "deck": "vocab", "sub": "Lección 7", "es": "grande", "ja": "大きい（男女同形）", "note": "形容詞（⇔ pequeño）", "les": "L7"}, {"id": "v39", "deck": "vocab", "sub": "Lección 7", "es": "pequeño / pequeña", "ja": "小さい", "note": "形容詞（⇔ grande）", "les": "L7"}, {"id": "v40", "deck": "vocab", "sub": "Lección 7", "es": "alto / alta", "ja": "背が高い", "note": "外見（⇔ bajo）", "les": "L7"}, {"id": "v41", "deck": "vocab", "sub": "Lección 7", "es": "bajo / baja", "ja": "背が低い", "note": "外見（⇔ alto）", "les": "L7"}, {"id": "v42", "deck": "vocab", "sub": "Lección 7", "es": "gordo / gorda", "ja": "太っている", "note": "外見（⇔ delgado）", "les": "L7"}, {"id": "v43", "deck": "vocab", "sub": "Lección 7", "es": "delgado / delgada", "ja": "痩せている", "note": "外見（⇔ gordo）", "les": "L7"}, {"id": "v44", "deck": "vocab", "sub": "Lección 7", "es": "activo / activa", "ja": "活動的な", "note": "性格（⇔ tímido）", "les": "L7"}, {"id": "v45", "deck": "vocab", "sub": "Lección 7", "es": "tímido / tímida", "ja": "シャイな、内気な", "note": "性格（⇔ activo）", "les": "L7"}, {"id": "v46", "deck": "vocab", "sub": "Lección 7", "es": "joven", "ja": "若い（男女同形）", "note": "外見（⇔ mayor）", "les": "L7"}, {"id": "v47", "deck": "vocab", "sub": "Lección 7", "es": "mayor / viejo, vieja", "ja": "年上の、年寄りの", "note": "外見（⇔ joven）", "les": "L7"}, {"id": "v48", "deck": "vocab", "sub": "Lección 7", "es": "el pelo", "ja": "髪", "note": "男性名詞（単数）", "les": "L7"}, {"id": "v49", "deck": "vocab", "sub": "Lección 7", "es": "largo / corto", "ja": "長い／短い", "note": "髪・形容詞", "les": "L7"}, {"id": "v50", "deck": "vocab", "sub": "Lección 7", "es": "liso / rizado", "ja": "ストレートの／ウェーブの", "note": "髪・形容詞", "les": "L7"}, {"id": "v51", "deck": "vocab", "sub": "Lección 7", "es": "moreno / castaño / rubio", "ja": "黒髪の／茶髪の／金髪の", "note": "髪の色", "les": "L7"}, {"id": "v52", "deck": "vocab", "sub": "Lección 7", "es": "gris / blanco / negro", "ja": "灰色の／白い／黒い", "note": "色", "les": "L7"}, {"id": "v53", "deck": "vocab", "sub": "Lección 7", "es": "azul / marrón / verde", "ja": "青い／茶色の／緑色の", "note": "色（目など）", "les": "L7"}, {"id": "v54", "deck": "vocab", "sub": "Lección 7", "es": "rojo / amarillo", "ja": "赤い／黄色い", "note": "色（-o/-a変化）", "les": "L7"}, {"id": "v55", "deck": "vocab", "sub": "Lección 7", "es": "los ojos", "ja": "目", "note": "男性名詞（複数）", "les": "L7"}, {"id": "v56", "deck": "vocab", "sub": "Lección 7", "es": "gafas / lentes / anteojos", "ja": "眼鏡", "note": "身につけるもの", "les": "L7"}, {"id": "v57", "deck": "vocab", "sub": "Lección 7", "es": "barba / bigote", "ja": "あごひげ／口ひげ", "note": "外見", "les": "L7"}, {"id": "v58", "deck": "vocab", "sub": "Lección 7", "es": "pendientes / sombrero / collar", "ja": "ピアス／帽子／ネックレス", "note": "身につけるもの", "les": "L7"}, {"id": "v59", "deck": "vocab", "sub": "Lección 7", "es": "cuaderno / revista", "ja": "ノート／雑誌", "note": "名詞", "les": "L7"}, {"id": "v60", "deck": "vocab", "sub": "Lección 7", "es": "sandía / calabaza / manzana", "ja": "スイカ／カボチャ／りんご", "note": "食べ物", "les": "L7"}, {"id": "v61", "deck": "vocab", "sub": "Lección 7", "es": "queso", "ja": "チーズ", "note": "男性名詞", "les": "L7"}, {"id": "v62", "deck": "vocab", "sub": "Lección 7", "es": "chaqueta / camisa / jersey", "ja": "ジャケット／シャツ／セーター", "note": "衣類", "les": "L7"}, {"id": "v63", "deck": "vocab", "sub": "Lección 7", "es": "zapatos", "ja": "靴（通常複数形）", "note": "衣類", "les": "L7"}, {"id": "v64", "deck": "vocab", "sub": "Lección 7", "es": "cumpleaños / viaje / foto", "ja": "誕生日／旅行／写真", "note": "名詞", "les": "L7"}, {"id": "v65", "deck": "vocab", "sub": "Lección 7", "es": "esto / eso / aquello", "ja": "これ／それ／あれ（未知のもの）", "note": "指示代名詞（中性）", "les": "L7"}, {"id": "v66", "deck": "vocab", "sub": "Lección 7", "es": "plegable", "ja": "折りたためる", "note": "形容詞", "les": "L7"}, {"id": "v67", "deck": "vocab", "sub": "Lección 8", "es": "estar", "ja": "〜である（状態）、〜にいる・ある（場所）", "note": "動詞（不規則）", "les": "L8"}, {"id": "v68", "deck": "vocab", "sub": "Lección 8", "es": "¿Qué tal?", "ja": "調子はどう？", "note": "挨拶", "les": "L8"}, {"id": "v69", "deck": "vocab", "sub": "Lección 8", "es": "bien / mal", "ja": "良い・元気／悪い（不変化）", "note": "副詞", "les": "L8"}, {"id": "v70", "deck": "vocab", "sub": "Lección 8", "es": "nervioso / nerviosa", "ja": "緊張している", "note": "状態（estar）", "les": "L8"}, {"id": "v71", "deck": "vocab", "sub": "Lección 8", "es": "cansado / cansada", "ja": "疲れている", "note": "状態（estar）", "les": "L8"}, {"id": "v72", "deck": "vocab", "sub": "Lección 8", "es": "resfriado / resfriada", "ja": "風邪をひいている", "note": "状態（estar）", "les": "L8"}, {"id": "v73", "deck": "vocab", "sub": "Lección 8", "es": "libre", "ja": "暇な、自由な（男女同形）", "note": "状態（estar）", "les": "L8"}, {"id": "v74", "deck": "vocab", "sub": "Lección 8", "es": "ocupado / ocupada", "ja": "忙しい", "note": "状態（estar）", "les": "L8"}, {"id": "v75", "deck": "vocab", "sub": "Lección 8", "es": "preocupado / preocupada", "ja": "心配している", "note": "状態（estar）", "les": "L8"}, {"id": "v76", "deck": "vocab", "sub": "Lección 8", "es": "¿Por qué? / porque", "ja": "なぜ？／なぜなら〜なので", "note": "疑問詞／接続詞", "les": "L8"}, {"id": "v77", "deck": "vocab", "sub": "Lección 8", "es": "cómo", "ja": "どのように、どんな", "note": "疑問詞", "les": "L8"}, {"id": "v78", "deck": "vocab", "sub": "Lección 8", "es": "necesitar", "ja": "必要とする", "note": "動詞（-ar）", "les": "L8"}, {"id": "v79", "deck": "vocab", "sub": "Lección 8", "es": "ayuda", "ja": "助け、手伝い", "note": "女性名詞", "les": "L8"}, {"id": "v80", "deck": "vocab", "sub": "Lección 8", "es": "examen / día / hoy", "ja": "試験／日／今日", "note": "基本語彙", "les": "L8"}, {"id": "v81", "deck": "vocab", "sub": "Lección 8", "es": "cafetería", "ja": "カフェ、喫茶店", "note": "女性名詞", "les": "L8"}, {"id": "v82", "deck": "vocab", "sub": "Lección 8", "es": "en cinco minutos", "ja": "5分で", "note": "表現", "les": "L8"}, {"id": "v83", "deck": "vocab", "sub": "Lección 8", "es": "en / sobre / encima de", "ja": "〜の中・上に／〜の上に", "note": "場所の前置詞", "les": "L8"}, {"id": "v84", "deck": "vocab", "sub": "Lección 8", "es": "debajo de", "ja": "〜の下に", "note": "場所の前置詞", "les": "L8"}, {"id": "v85", "deck": "vocab", "sub": "Lección 8", "es": "delante de / detrás de", "ja": "〜の前に／〜の後ろに", "note": "場所の前置詞", "les": "L8"}, {"id": "v86", "deck": "vocab", "sub": "Lección 8", "es": "al lado de / enfrente de", "ja": "〜の横に・隣に／〜の正面に", "note": "場所の前置詞", "les": "L8"}, {"id": "v87", "deck": "vocab", "sub": "Lección 8", "es": "entre A y B", "ja": "AとBの間に", "note": "場所の前置詞", "les": "L8"}, {"id": "v88", "deck": "vocab", "sub": "Lección 8", "es": "cerca de / lejos de", "ja": "〜の近くに／〜から遠くに", "note": "場所の前置詞", "les": "L8"}, {"id": "v89", "deck": "vocab", "sub": "Lección 8", "es": "a la derecha (de) / a la izquierda (de)", "ja": "（〜の）右に／（〜の）左に", "note": "場所の前置詞", "les": "L8"}, {"id": "v90", "deck": "vocab", "sub": "Lección 8", "es": "dentro de", "ja": "〜の中に、〜の内部に", "note": "場所の前置詞", "les": "L8"}, {"id": "v91", "deck": "vocab", "sub": "Lección 8", "es": "aquí / ahí / allí", "ja": "ここに／そこに／あそこに", "note": "場所の副詞", "les": "L8"}, {"id": "v92", "deck": "vocab", "sub": "Lección 8", "es": "nuestro, -a, -os, -as", "ja": "私たちの", "note": "所有形容詞", "les": "L8"}, {"id": "v93", "deck": "vocab", "sub": "Lección 8", "es": "vuestro, -a, -os, -as", "ja": "君たちの", "note": "所有形容詞", "les": "L8"}, {"id": "v94", "deck": "vocab", "sub": "Lección 8", "es": "la mochila / la bolsa", "ja": "リュック／袋・バッグ", "note": "持ち物", "les": "L8"}, {"id": "v95", "deck": "vocab", "sub": "Lección 8", "es": "el ordenador / el estuche", "ja": "パソコン／筆箱", "note": "持ち物", "les": "L8"}, {"id": "v96", "deck": "vocab", "sub": "Lección 8", "es": "la goma / el lápiz / el portaminas", "ja": "消しゴム／鉛筆／シャープペンシル", "note": "文房具", "les": "L8"}, {"id": "v97", "deck": "vocab", "sub": "Lección 8", "es": "la carpeta / el libro de texto", "ja": "ファイル／教科書", "note": "持ち物", "les": "L8"}, {"id": "v98", "deck": "vocab", "sub": "Lección 8", "es": "el bolsillo / la sudadera", "ja": "ポケット／トレーナー", "note": "衣類", "les": "L8"}, {"id": "v99", "deck": "vocab", "sub": "Lección 8", "es": "la mesa / la silla / el sofá", "ja": "机・テーブル／椅子／ソファ", "note": "家具", "les": "L8"}, {"id": "v100", "deck": "vocab", "sub": "Lección 8", "es": "el suelo / la pared / la puerta", "ja": "床／壁／ドア", "note": "部屋", "les": "L8"}, {"id": "v101", "deck": "vocab", "sub": "Lección 8", "es": "el reloj / la lámpara / el cuadro", "ja": "時計／ランプ／絵", "note": "部屋", "les": "L8"}, {"id": "v102", "deck": "vocab", "sub": "Lección 8", "es": "la planta / el perro / el patio", "ja": "植物／犬／中庭", "note": "名詞", "les": "L8"}, {"id": "v103", "deck": "vocab", "sub": "Lección 8", "es": "a pie / en tren / en autobús", "ja": "徒歩で／電車で／バスで", "note": "交通手段", "les": "L8"}, {"id": "v104", "deck": "vocab", "sub": "Lección 8", "es": "en bicicleta / en metro / en avión", "ja": "自転車で／地下鉄で／飛行機で", "note": "交通手段", "les": "L8"}, {"id": "v105", "deck": "vocab", "sub": "Lección 8", "es": "muy hecha / al punto / poco hecha", "ja": "ウェルダン／ミディアム／レア", "note": "肉の焼き方", "les": "L8"}, {"id": "v106", "deck": "vocab", "sub": "Lección 8", "es": "estadio / gimnasio / estación", "ja": "スタジアム／体育館／駅", "note": "施設", "les": "L8"}, {"id": "v107", "deck": "vocab", "sub": "Lección 8", "es": "pan / huevo / arroz / leche", "ja": "パン／卵／米／牛乳", "note": "食材", "les": "L8"}, {"id": "v108", "deck": "vocab", "sub": "Lección 8", "es": "verduras / tomate / pepino / cebolla", "ja": "野菜／トマト／きゅうり／玉ねぎ", "note": "野菜", "les": "L8"}, {"id": "v109", "deck": "vocab", "sub": "Lección 8", "es": "pimiento / espinacas / ajo", "ja": "ピーマン／ほうれん草／にんにく", "note": "野菜", "les": "L8"}, {"id": "v110", "deck": "vocab", "sub": "Lección 8", "es": "mandarina / naranja / vino", "ja": "みかん／オレンジ／ワイン", "note": "食材", "les": "L8"}, {"id": "v111", "deck": "vocab", "sub": "Lección 8", "es": "lata de atún / aceite de oliva", "ja": "ツナ缶／オリーブオイル", "note": "食材", "les": "L8"}, {"id": "v112", "deck": "vocab", "sub": "Lección 8", "es": "vinagre / sal / cucharada", "ja": "酢／塩／大さじ1杯", "note": "調味料・単位", "les": "L8"}, {"id": "v113", "deck": "vocab", "sub": "Lección 8", "es": "lavar / cortar / pelar", "ja": "洗う／切る／皮をむく", "note": "料理動詞", "les": "L8"}, {"id": "v114", "deck": "vocab", "sub": "Lección 8", "es": "poner / licuar / añadir / servir", "ja": "置く・入れる／ミキサーにかける／加える／出す", "note": "料理動詞", "les": "L8"}, {"id": "v115", "deck": "vocab", "sub": "Lección 8", "es": "licuadora / batidora", "ja": "ミキサー", "note": "調理器具", "les": "L8"}, {"id": "v116", "deck": "vocab", "sub": "Lección 8", "es": "¡Ya está listo!", "ja": "できあがり！準備完了！", "note": "会話表現", "les": "L8"}, {"id": "v117", "deck": "vocab", "sub": "Lección 9", "es": "¿Qué hora es?", "ja": "今何時ですか？", "note": "時刻", "les": "L9"}, {"id": "v118", "deck": "vocab", "sub": "Lección 9", "es": "Es la una. / Son las dos.", "ja": "1時です。／2時です。", "note": "時刻", "les": "L9"}, {"id": "v119", "deck": "vocab", "sub": "Lección 9", "es": "en punto / y cuarto / y media", "ja": "ちょうど／15分／30分", "note": "時刻", "les": "L9"}, {"id": "v120", "deck": "vocab", "sub": "Lección 9", "es": "menos cuarto / menos veinte", "ja": "15分前／20分前", "note": "時刻", "les": "L9"}, {"id": "v121", "deck": "vocab", "sub": "Lección 9", "es": "de la mañana / de la tarde / de la noche", "ja": "午前の／午後の／夜の（時刻とセット）", "note": "時間帯", "les": "L9"}, {"id": "v122", "deck": "vocab", "sub": "Lección 9", "es": "treinta / cuarenta / cincuenta", "ja": "30／40／50", "note": "数詞", "les": "L9"}, {"id": "v123", "deck": "vocab", "sub": "Lección 9", "es": "sesenta / setenta / ochenta / noventa", "ja": "60／70／80／90", "note": "数詞", "les": "L9"}, {"id": "v124", "deck": "vocab", "sub": "Lección 9", "es": "cien / ciento uno", "ja": "100／101", "note": "数詞", "les": "L9"}, {"id": "v125", "deck": "vocab", "sub": "Lección 9", "es": "tener", "ja": "持つ、所有する（年齢・体調にも使用）", "note": "動詞（不規則）", "les": "L9"}, {"id": "v126", "deck": "vocab", "sub": "Lección 9", "es": "tener (mucha) hambre", "ja": "（とても）お腹が空いている", "note": "体調（女性名詞）", "les": "L9"}, {"id": "v127", "deck": "vocab", "sub": "Lección 9", "es": "tener (mucha) sed", "ja": "（とても）のどが渇いている", "note": "体調（女性名詞）", "les": "L9"}, {"id": "v128", "deck": "vocab", "sub": "Lección 9", "es": "tener (mucha) fiebre", "ja": "（高い）熱がある", "note": "体調（女性名詞）", "les": "L9"}, {"id": "v129", "deck": "vocab", "sub": "Lección 9", "es": "tener (mucha) prisa", "ja": "（とても）急いでいる", "note": "状態（女性名詞）", "les": "L9"}, {"id": "v130", "deck": "vocab", "sub": "Lección 9", "es": "tener (mucho) calor / frío", "ja": "（とても）暑い／寒い", "note": "体感（男性名詞）", "les": "L9"}, {"id": "v131", "deck": "vocab", "sub": "Lección 9", "es": "tener (mucho) sueño", "ja": "（とても）眠い", "note": "体調（男性名詞）", "les": "L9"}, {"id": "v132", "deck": "vocab", "sub": "Lección 9", "es": "tener miedo (a 〜)", "ja": "（〜が）怖い", "note": "感情（男性名詞）", "les": "L9"}, {"id": "v133", "deck": "vocab", "sub": "Lección 9", "es": "tener apetito", "ja": "食欲がある", "note": "体調（男性名詞）", "les": "L9"}, {"id": "v134", "deck": "vocab", "sub": "Lección 9", "es": "tener dolor de cabeza", "ja": "頭が痛い（頭痛）", "note": "体調表現", "les": "L9"}, {"id": "v135", "deck": "vocab", "sub": "Lección 9", "es": "tener dolor de estómago / garganta", "ja": "お腹が痛い／喉が痛い", "note": "体調表現", "les": "L9"}, {"id": "v136", "deck": "vocab", "sub": "Lección 9", "es": "tener dolor de muelas / espalda", "ja": "歯が痛い／腰・背中が痛い", "note": "体調表現", "les": "L9"}, {"id": "v137", "deck": "vocab", "sub": "Lección 9", "es": "¿Qué te pasa?", "ja": "どうしたの？", "note": "会話表現", "les": "L9"}, {"id": "v138", "deck": "vocab", "sub": "Lección 9", "es": "padres / padre / madre", "ja": "両親／父／母", "note": "家族", "les": "L9"}, {"id": "v139", "deck": "vocab", "sub": "Lección 9", "es": "abuelos / abuelo / abuela", "ja": "祖父母／祖父／祖母", "note": "家族", "les": "L9"}, {"id": "v140", "deck": "vocab", "sub": "Lección 9", "es": "primos / primo / prima", "ja": "いとこたち／いとこ（男／女）", "note": "家族", "les": "L9"}, {"id": "v141", "deck": "vocab", "sub": "Lección 9", "es": "hijos / hijo / hija", "ja": "子どもたち／息子／娘", "note": "家族", "les": "L9"}, {"id": "v142", "deck": "vocab", "sub": "Lección 9", "es": "cuántos / cuántas", "ja": "いくつの、何人の", "note": "疑問詞", "les": "L9"}, {"id": "v143", "deck": "vocab", "sub": "Lección 9", "es": "mucho, -a, -os, -as", "ja": "たくさんの、多くの", "note": "形容詞（名詞の前）", "les": "L9"}, {"id": "v144", "deck": "vocab", "sub": "Lección 9", "es": "poco, -a, -os, -as", "ja": "ほんの少しの、わずかな", "note": "形容詞（名詞の前）", "les": "L9"}, {"id": "v145", "deck": "vocab", "sub": "Lección 9", "es": "algo / nada", "ja": "何か／何も〜ない", "note": "不定代名詞", "les": "L9"}, {"id": "v146", "deck": "vocab", "sub": "Lección 9", "es": "algo que hacer / nada que hacer", "ja": "何かするべきこと／何もすることがない", "note": "定型表現", "les": "L9"}, {"id": "v147", "deck": "vocab", "sub": "Lección 9", "es": "la reunión / terminar", "ja": "会議・ミーティング／終わる・終える", "note": "名詞・動詞", "les": "L9"}, {"id": "v148", "deck": "vocab", "sub": "Lección 9", "es": "después de 〜", "ja": "〜の後で", "note": "前置詞句", "les": "L9"}, {"id": "v149", "deck": "vocab", "sub": "Lección 9", "es": "bocadillo / galleta / plátano", "ja": "サンドイッチ／ビスケット／バナナ", "note": "食べ物", "les": "L9"}, {"id": "v150", "deck": "vocab", "sub": "Lección 9", "es": "patatas fritas / chuchería / caramelo", "ja": "フライドポテト／お菓子／飴", "note": "食べ物", "les": "L9"}, {"id": "v151", "deck": "vocab", "sub": "Lección 9", "es": "botella / puntos / aplicación", "ja": "瓶・ボトル／ポイント／アプリ", "note": "名詞", "les": "L9"}, {"id": "v152", "deck": "vocab", "sub": "Lección 9", "es": "tiempo / gente / pasar", "ja": "時間／人々／過ぎ去る・経過する", "note": "基本語彙", "les": "L9"}, {"id": "v153", "deck": "vocab", "sub": "Lección 9", "es": "¡Cuánto tiempo! / ¡Qué suerte!", "ja": "久しぶり！／なんてラッキーなんだ！", "note": "感嘆表現", "les": "L9"}, {"id": "v154", "deck": "vocab", "sub": "Lección 9", "es": "¡Qué bien!", "ja": "いいね！よかった！", "note": "感嘆表現", "les": "L9"}, {"id": "v155", "deck": "vocab", "sub": "Lección 9", "es": "nacionalidad / los fantasmas", "ja": "国籍／お化け・幽霊", "note": "名詞", "les": "L9"}, {"id": "v156", "deck": "vocab", "sub": "Lección 9", "es": "caro / barato / rico", "ja": "値段が高い／安い／おいしい", "note": "形容詞", "les": "L9"}, {"id": "v157", "deck": "vocab", "sub": "Lección 9", "es": "divertido / despacio / rápido", "ja": "楽しい／ゆっくり／速く", "note": "形容詞・副詞", "les": "L9"}, {"id": "v158", "deck": "vocab", "sub": "Lección 9", "es": "correr / llorar / llover", "ja": "走る／泣く／雨が降る", "note": "動詞", "les": "L9"}, {"id": "v159", "deck": "vocab", "sub": "Lección 9", "es": "envidia / dinero / estrellas", "ja": "うらやましさ／お金／星", "note": "名詞", "les": "L9"}, {"id": "v160", "deck": "vocab", "sub": "Lección 9", "es": "invierno / verano / temprano", "ja": "冬／夏／早い", "note": "季節・時間", "les": "L9"}, {"id": "v161", "deck": "vocab", "sub": "Lección 10", "es": "hay", "ja": "〜がある、〜がいる（不特定の存在）", "note": "動詞（非人称）", "les": "L10"}, {"id": "v162", "deck": "vocab", "sub": "Lección 10", "es": "No hay A ni B.", "ja": "AもBもない", "note": "否定表現", "les": "L10"}, {"id": "v163", "deck": "vocab", "sub": "Lección 10", "es": "alguien / nadie", "ja": "誰か／誰も〜ない", "note": "不定代名詞", "les": "L10"}, {"id": "v164", "deck": "vocab", "sub": "Lección 10", "es": "venir (de 〜 / a 〜)", "ja": "（〜から／〜へ）来る", "note": "動詞（不規則）", "les": "L10"}, {"id": "v165", "deck": "vocab", "sub": "Lección 10", "es": "saber", "ja": "（情報・事実を）知っている、（〜が）できる", "note": "動詞（yo: sé）", "les": "L10"}, {"id": "v166", "deck": "vocab", "sub": "Lección 10", "es": "conocer", "ja": "（人・場所を）知っている", "note": "動詞（yo: conozco）", "les": "L10"}, {"id": "v167", "deck": "vocab", "sub": "Lección 10", "es": "parecer", "ja": "〜のように思われる", "note": "動詞（-er）", "les": "L10"}, {"id": "v168", "deck": "vocab", "sub": "Lección 10", "es": "cocinar / preparar", "ja": "料理する／準備する", "note": "動詞（-ar）", "les": "L10"}, {"id": "v169", "deck": "vocab", "sub": "Lección 10", "es": "buscar", "ja": "迎えに行く、探す", "note": "動詞（-ar）", "les": "L10"}, {"id": "v170", "deck": "vocab", "sub": "Lección 10", "es": "conducir / nadar", "ja": "運転する／泳ぐ", "note": "動詞", "les": "L10"}, {"id": "v171", "deck": "vocab", "sub": "Lección 10", "es": "ayudar (a + 人) / invitar", "ja": "〜を手伝う・助ける／招待する", "note": "動詞（-ar）", "les": "L10"}, {"id": "v172", "deck": "vocab", "sub": "Lección 10", "es": "recomendar / probar", "ja": "勧める・推薦する／試す・食べてみる", "note": "動詞", "les": "L10"}, {"id": "v173", "deck": "vocab", "sub": "Lección 10", "es": "acompañar / sugerir / elegir", "ja": "同行する／提案する／選ぶ", "note": "動詞", "les": "L10"}, {"id": "v174", "deck": "vocab", "sub": "Lección 10", "es": "¿Por qué no 〜?", "ja": "〜しませんか（提案）", "note": "会話表現", "les": "L10"}, {"id": "v175", "deck": "vocab", "sub": "Lección 10", "es": "por supuesto / esta noche", "ja": "もちろん／今夜", "note": "会話表現", "les": "L10"}, {"id": "v176", "deck": "vocab", "sub": "Lección 10", "es": "Así quedamos.", "ja": "この予定でいこう。", "note": "会話表現", "les": "L10"}, {"id": "v177", "deck": "vocab", "sub": "Lección 10", "es": "pollo / patatas / mazorca", "ja": "鶏肉／じゃがいも／トウモロコシの穂", "note": "食材", "les": "L10"}, {"id": "v178", "deck": "vocab", "sub": "Lección 10", "es": "nevera / frigorífico", "ja": "冷蔵庫", "note": "家電", "les": "L10"}, {"id": "v179", "deck": "vocab", "sub": "Lección 10", "es": "supermercado / mercado / minisúper", "ja": "スーパー／市場／コンビニ", "note": "店", "les": "L10"}, {"id": "v180", "deck": "vocab", "sub": "Lección 10", "es": "barrio / plaza / torre", "ja": "地区／広場／塔・タワー", "note": "街", "les": "L10"}, {"id": "v181", "deck": "vocab", "sub": "Lección 10", "es": "edificio / castillo / piscina", "ja": "建物／城／プール", "note": "施設", "les": "L10"}, {"id": "v182", "deck": "vocab", "sub": "Lección 10", "es": "habitación / agua / costumbre", "ja": "部屋／水／習慣", "note": "名詞", "les": "L10"}, {"id": "v183", "deck": "vocab", "sub": "Lección 10", "es": "carné / empresa", "ja": "免許証／企業・会社", "note": "名詞", "les": "L10"}, {"id": "v184", "deck": "vocab", "sub": "Lección 10", "es": "dos veces a la semana", "ja": "週に2回", "note": "頻度", "les": "L10"}, {"id": "v185", "deck": "vocab", "sub": "Lección 10", "es": "comedor / biblioteca / entrada", "ja": "食堂／図書館／入口", "note": "大学・学校", "les": "L10"}, {"id": "v186", "deck": "vocab", "sub": "Lección 10", "es": "edificio principal / aula", "ja": "本館／教室", "note": "大学・学校", "les": "L10"}, {"id": "v187", "deck": "vocab", "sub": "Lección 10", "es": "cancha / baloncesto / baños", "ja": "スポーツコート／バスケットボール／トイレ", "note": "施設", "les": "L10"}, {"id": "v188", "deck": "vocab", "sub": "Lección 10", "es": "campo de deportes / sala de profesores", "ja": "運動場／職員室", "note": "学校施設", "les": "L10"}, {"id": "v189", "deck": "vocab", "sub": "Lección 10", "es": "sala de enfermería / despacho del director", "ja": "保健室／校長室", "note": "学校施設", "les": "L10"}, {"id": "v190", "deck": "vocab", "sub": "Lección 10", "es": "intercambio de regalos", "ja": "プレゼント交換", "note": "表現", "les": "L10"}, {"id": "v191", "deck": "vocab", "sub": "Lección 10", "es": "entrada de cine", "ja": "映画のチケット", "note": "名詞句", "les": "L10"}, {"id": "v192", "deck": "vocab", "sub": "Lección 11", "es": "Oye", "ja": "ねえ、ちょっと", "note": "呼びかけ", "les": "L11"}, {"id": "v193", "deck": "vocab", "sub": "Lección 11", "es": "presentación / guion / diapositiva", "ja": "発表・プレゼン／台本／スライド", "note": "学習・発表", "les": "L11"}, {"id": "v194", "deck": "vocab", "sub": "Lección 11", "es": "tema / compartir", "ja": "テーマ・話題／シェアする・共有する", "note": "学習・発表", "les": "L11"}, {"id": "v195", "deck": "vocab", "sub": "Lección 11", "es": "los ODS", "ja": "持続可能な開発目標（SDGs）", "note": "名詞", "les": "L11"}, {"id": "v196", "deck": "vocab", "sub": "Lección 11", "es": "Tranquilo / Tranquila", "ja": "落ち着いて（男／女に向けて）", "note": "会話表現", "les": "L11"}, {"id": "v197", "deck": "vocab", "sub": "Lección 11", "es": "entonces / antes", "ja": "じゃあ・それでは／以前に", "note": "副詞", "les": "L11"}, {"id": "v198", "deck": "vocab", "sub": "Lección 11", "es": "ya / todavía", "ja": "もう／まだ", "note": "現在完了キーワード", "les": "L11"}, {"id": "v199", "deck": "vocab", "sub": "Lección 11", "es": "alguna vez / nunca", "ja": "今までに／一度も〜ない", "note": "現在完了キーワード", "les": "L11"}, {"id": "v200", "deck": "vocab", "sub": "Lección 11", "es": "vez / una vez / dos veces", "ja": "回／1度／2度", "note": "頻度・回数", "les": "L11"}, {"id": "v201", "deck": "vocab", "sub": "Lección 11", "es": "esta mañana / esta tarde / esta noche", "ja": "今朝／今日の午後／今夜", "note": "現在を含む期間", "les": "L11"}, {"id": "v202", "deck": "vocab", "sub": "Lección 11", "es": "esta semana / este mes / este año", "ja": "今週／今月／今年", "note": "現在を含む期間", "les": "L11"}, {"id": "v203", "deck": "vocab", "sub": "Lección 11", "es": "algún día / ¡Qué envidia!", "ja": "いつか／うらやましい！", "note": "会話表現", "les": "L11"}, {"id": "v204", "deck": "vocab", "sub": "Lección 11", "es": "seguir + 現在分詞", "ja": "〜し続ける（yo: sigo）", "note": "現在分詞構文", "les": "L11"}, {"id": "v205", "deck": "vocab", "sub": "Lección 11", "es": "ir + 現在分詞", "ja": "〜しつつある", "note": "現在分詞構文", "les": "L11"}, {"id": "v206", "deck": "vocab", "sub": "Lección 11", "es": "llevar + 期間 + 現在分詞", "ja": "〜して＜期間＞になる", "note": "現在分詞構文", "les": "L11"}, {"id": "v207", "deck": "vocab", "sub": "Lección 11", "es": "mejorar / disminuir / poco a poco", "ja": "良くなる／減少する／少しずつ", "note": "動詞・副詞句", "les": "L11"}, {"id": "v208", "deck": "vocab", "sub": "Lección 11", "es": "paquete / asunto / cena", "ja": "小包／件・話題／夕食", "note": "名詞", "les": "L11"}, {"id": "v209", "deck": "vocab", "sub": "Lección 11", "es": "subir a 〜 / al extranjero", "ja": "〜に登る／海外へ", "note": "動詞・表現", "les": "L11"}, {"id": "v210", "deck": "vocab", "sub": "Lección 11", "es": "tener una mascota", "ja": "ペットを飼う", "note": "経験フレーズ", "les": "L11"}, {"id": "v211", "deck": "vocab", "sub": "Lección 11", "es": "escribir un poema / hacer una tarta", "ja": "詩を書く／ケーキを作る", "note": "経験フレーズ", "les": "L11"}, {"id": "v212", "deck": "vocab", "sub": "Lección 11", "es": "montar en bicicleta / globo", "ja": "自転車に乗る／気球に乗る", "note": "経験フレーズ", "les": "L11"}, {"id": "v213", "deck": "vocab", "sub": "Lección 11", "es": "suspender un examen", "ja": "試験に落ちる", "note": "経験フレーズ", "les": "L11"}, {"id": "v214", "deck": "vocab", "sub": "Lección 11", "es": "pasear al perro", "ja": "犬を散歩させる", "note": "日常動作", "les": "L11"}, {"id": "v215", "deck": "vocab", "sub": "Lección 11", "es": "afición / estudiante de intercambio", "ja": "趣味／交換留学生", "note": "名詞", "les": "L11"}, {"id": "v216", "deck": "vocab", "sub": "Lección 11", "es": "en tu tiempo libre / cantar en un coro", "ja": "暇な時間に／合唱団で歌う", "note": "趣味表現", "les": "L11"}, {"id": "v217", "deck": "vocab", "sub": "Lección 11", "es": "diciendo / durmiendo", "ja": "decir（言う）／dormir（眠る）の現在分詞", "note": "不規則現在分詞", "les": "L11"}, {"id": "v218", "deck": "vocab", "sub": "Lección 11", "es": "leyendo / oyendo / yendo", "ja": "leer／oír／ir の現在分詞", "note": "不規則現在分詞", "les": "L11"}, {"id": "v219", "deck": "vocab", "sub": "Lección 11", "es": "pidiendo / sintiendo / viniendo", "ja": "pedir／sentir／venir の現在分詞", "note": "不規則現在分詞", "les": "L11"}, {"id": "v220", "deck": "vocab", "sub": "Lección 11", "es": "abierto / dicho / escrito", "ja": "abrir／decir／escribir の過去分詞", "note": "不規則過去分詞", "les": "L11"}, {"id": "v221", "deck": "vocab", "sub": "Lección 11", "es": "hecho / visto / vuelto", "ja": "hacer／ver／volver の過去分詞", "note": "不規則過去分詞", "les": "L11"}, {"id": "v222", "deck": "vocab", "sub": "Lección 11", "es": "puesto / roto / muerto", "ja": "poner／romper／morir の過去分詞", "note": "不規則過去分詞", "les": "L11"}, {"id": "v223", "deck": "vocab", "sub": "Lección 11", "es": "frito / cubierto", "ja": "freír（揚げる）／cubrir（覆う）の過去分詞", "note": "不規則過去分詞", "les": "L11"}, {"id": "v224", "deck": "vocab", "sub": "Lección 11", "es": "leído / oído", "ja": "leer／oír の過去分詞（アクセント注意）", "note": "過去分詞", "les": "L11"}, {"id": "b1", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "ser", "ja": "〜である（性質・職業・国籍・出身・時刻）", "note": "soy, eres, es, somos, sois, son", "les": "L1・7"}, {"id": "b2", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "estar", "ja": "〜である（状態）、〜にいる・ある（場所）", "note": "estoy, estás, está, estamos, estáis, están", "les": "L2・8"}, {"id": "b3", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "tener", "ja": "持つ、所有する（tener que＋不定詞）", "note": "tengo, tienes, tiene / e→ie", "les": "L2・3・9"}, {"id": "b4", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "ir", "ja": "行く（ir a＋不定詞：〜する予定）", "note": "voy, vas, va, vamos, vais, van / 現分 yendo", "les": "L2・6"}, {"id": "b5", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "venir", "ja": "来る", "note": "vengo, vienes, viene, venimos / 現分 viniendo", "les": "L2・10"}, {"id": "b6", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "haber", "ja": "〜がある（hay）、〜した（現在完了助動詞）", "note": "he, has, ha, hemos, habéis, han", "les": "L10・11"}, {"id": "b7", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "hacer", "ja": "する、作る", "note": "yo: hago / 過分: hecho", "les": "L2・4"}, {"id": "b8", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "decir", "ja": "言う", "note": "digo, dices / 現分 diciendo / 過分 dicho", "les": "L1・11"}, {"id": "b9", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "saber", "ja": "（情報・事実を）知っている、（〜が）できる", "note": "yo: sé（アクセント注意）", "les": "L5・10"}, {"id": "b10", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "conocer", "ja": "（人・場所を）知っている", "note": "yo: conozco（人の前は a）", "les": "L10"}, {"id": "b11", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "poner", "ja": "置く、入れる、（音楽を）かける", "note": "yo: pongo / 過分: puesto", "les": "L2・4"}, {"id": "b12", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "salir", "ja": "出る、外出する", "note": "yo: salgo", "les": "L2・4"}, {"id": "b13", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "traer", "ja": "持ってくる", "note": "yo: traigo", "les": "L4"}, {"id": "b14", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "dar", "ja": "与える、あげる", "note": "yo: doy", "les": "L4"}, {"id": "b15", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "ver", "ja": "見る、会う", "note": "yo: veo / 現分 viendo / 過分 visto", "les": "L2・4"}, {"id": "b16", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "oír", "ja": "聞く、聞こえる", "note": "oigo, oyes / 現分 oyendo / 過分 oído", "les": "L11"}, {"id": "b17", "deck": "verbs", "sub": "最重要・不規則動詞", "es": "seguir", "ja": "〜し続ける、続く", "note": "sigo, sigues, sigue（＋現在分詞）", "les": "L11"}, {"id": "b18", "deck": "verbs", "sub": "語根母音変化動詞", "es": "querer", "ja": "〜したい、欲する、愛する", "note": "e → ie（quiero, quieres...）", "les": "L2・6"}, {"id": "b19", "deck": "verbs", "sub": "語根母音変化動詞", "es": "cerrar", "ja": "閉める", "note": "e → ie（cierro）", "les": "L2・6"}, {"id": "b20", "deck": "verbs", "sub": "語根母音変化動詞", "es": "empezar", "ja": "始める、始まる", "note": "e → ie（empiezo / ＋a＋不定詞）", "les": "L6"}, {"id": "b21", "deck": "verbs", "sub": "語根母音変化動詞", "es": "encender", "ja": "（電気などを）つける", "note": "e → ie（enciendo）", "les": "L2・3"}, {"id": "b22", "deck": "verbs", "sub": "語根母音変化動詞", "es": "entender", "ja": "理解する、わかる", "note": "e → ie（entiendo）", "les": "L6"}, {"id": "b23", "deck": "verbs", "sub": "語根母音変化動詞", "es": "pensar", "ja": "考える、思う、〜するつもりだ", "note": "e → ie（pienso）", "les": "L6"}, {"id": "b24", "deck": "verbs", "sub": "語根母音変化動詞", "es": "preferir", "ja": "〜の方を好む", "note": "e → ie（prefiero）", "les": "L6"}, {"id": "b25", "deck": "verbs", "sub": "語根母音変化動詞", "es": "recomendar", "ja": "勧める、推薦する", "note": "e → ie（recomiendo）", "les": "L10"}, {"id": "b26", "deck": "verbs", "sub": "語根母音変化動詞", "es": "sentir", "ja": "感じる、残念に思う", "note": "e → ie（siento）/ 現分 sintiendo", "les": "L6"}, {"id": "b27", "deck": "verbs", "sub": "語根母音変化動詞", "es": "sugerir", "ja": "提案する", "note": "e → ie（sugiero）", "les": "L10"}, {"id": "b28", "deck": "verbs", "sub": "語根母音変化動詞", "es": "poder", "ja": "〜できる、〜してもよい", "note": "o → ue（puedo, puedes...）", "les": "L2・6"}, {"id": "b29", "deck": "verbs", "sub": "語根母音変化動詞", "es": "almorzar", "ja": "昼食をとる", "note": "o → ue（almuerzo）", "les": "L2・5"}, {"id": "b30", "deck": "verbs", "sub": "語根母音変化動詞", "es": "aprobar", "ja": "合格する", "note": "o → ue（apruebo）", "les": "L3"}, {"id": "b31", "deck": "verbs", "sub": "語根母音変化動詞", "es": "dormir", "ja": "寝る、眠る", "note": "o → ue（duermo）/ 現分 durmiendo", "les": "L2・6"}, {"id": "b32", "deck": "verbs", "sub": "語根母音変化動詞", "es": "encontrar", "ja": "見つける", "note": "o → ue（encuentro）", "les": "L6"}, {"id": "b33", "deck": "verbs", "sub": "語根母音変化動詞", "es": "llover", "ja": "雨が降る", "note": "o → ue（llueve / 非人称）", "les": "L9"}, {"id": "b34", "deck": "verbs", "sub": "語根母音変化動詞", "es": "morir", "ja": "死ぬ", "note": "o → ue / 現分 muriendo / 過分 muerto", "les": "L11"}, {"id": "b35", "deck": "verbs", "sub": "語根母音変化動詞", "es": "probar", "ja": "試す、食べてみる", "note": "o → ue（pruebo）", "les": "L10・11"}, {"id": "b36", "deck": "verbs", "sub": "語根母音変化動詞", "es": "recordar", "ja": "思い出す、覚えている", "note": "o → ue（recuerdo）", "les": "L6"}, {"id": "b37", "deck": "verbs", "sub": "語根母音変化動詞", "es": "volver", "ja": "戻る、帰る", "note": "o → ue（vuelvo）/ 過分 vuelto", "les": "L6・11"}, {"id": "b38", "deck": "verbs", "sub": "語根母音変化動詞", "es": "jugar", "ja": "遊ぶ、（スポーツ・ゲームを）する", "note": "u → ue（juego / jugar a 〜）", "les": "L2・3"}, {"id": "b39", "deck": "verbs", "sub": "語根母音変化動詞", "es": "corregir", "ja": "訂正する、直す", "note": "e → i（yo: corrijo）", "les": "L3"}, {"id": "b40", "deck": "verbs", "sub": "語根母音変化動詞", "es": "elegir", "ja": "選ぶ", "note": "e → i（yo: elijo）", "les": "L10"}, {"id": "b41", "deck": "verbs", "sub": "語根母音変化動詞", "es": "pedir", "ja": "頼む、注文する", "note": "e → i（pido）/ 現分 pidiendo", "les": "L11"}, {"id": "b42", "deck": "verbs", "sub": "語根母音変化動詞", "es": "servir", "ja": "提供する、出す", "note": "e → i（sirvo）", "les": "L8"}, {"id": "b43", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "acompañar", "ja": "同行する、付き添う", "note": "¿Quieres acompañarme?", "les": "L10"}, {"id": "b44", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "ahorrar", "ja": "貯める、節約する", "note": "ahorrar dinero（お金を貯める）", "les": "L2"}, {"id": "b45", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "apagar", "ja": "（電気を）消す", "note": "apagar la luz（⇔ encender）", "les": "L2・3"}, {"id": "b46", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "ayudar", "ja": "手伝う、助ける", "note": "ayudar a + 人", "les": "L4・10"}, {"id": "b47", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "bailar", "ja": "踊る", "note": "-ar 規則", "les": "L2"}, {"id": "b48", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "buscar", "ja": "探す、迎えに行く", "note": "buscar trabajo / buscar a + 人", "les": "L2・10"}, {"id": "b49", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "caminar", "ja": "歩く", "note": "caminar 20 minutos", "les": "L8"}, {"id": "b50", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "cantar", "ja": "歌う", "note": "cantar en un coro", "les": "L2・4"}, {"id": "b51", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "cenar", "ja": "夕食をとる", "note": "-ar 規則", "les": "L4・5"}, {"id": "b52", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "charlar", "ja": "おしゃべりする", "note": "-ar 規則", "les": "L4"}, {"id": "b53", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "cocinar", "ja": "料理する", "note": "-ar 規則", "les": "L3・10"}, {"id": "b54", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "comprar", "ja": "買う", "note": "-ar 規則", "les": "L2・3"}, {"id": "b55", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "conectar", "ja": "つなぐ、接続する", "note": "conectar ... a 〜", "les": "L2"}, {"id": "b56", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "cortar", "ja": "切る", "note": "cortar las verduras", "les": "L8"}, {"id": "b57", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "cuidar", "ja": "大切にする、世話をする", "note": "cuidar el planeta", "les": "L3"}, {"id": "b58", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "decorar", "ja": "飾る", "note": "decorar las paredes", "les": "L2"}, {"id": "b59", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "desayunar", "ja": "朝食をとる", "note": "-ar 規則", "les": "L4・5"}, {"id": "b60", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "descansar", "ja": "休む", "note": "-ar 規則", "les": "L2"}, {"id": "b61", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "enseñar", "ja": "教える、見せる", "note": "enseñar español / las fotos", "les": "L7・10"}, {"id": "b62", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "entrar", "ja": "入る", "note": "entrar en 〜", "les": "L2"}, {"id": "b63", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "entregar", "ja": "提出する、渡す", "note": "entregar la tarea", "les": "L6"}, {"id": "b64", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "entrenar", "ja": "トレーニングする、練習する", "note": "entrenar en el club", "les": "L8"}, {"id": "b65", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "enviar", "ja": "送る", "note": "yo: envío（アクセント注意）", "les": "L3・5"}, {"id": "b66", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "escuchar", "ja": "聴く", "note": "escuchar música", "les": "L2・4"}, {"id": "b67", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "esperar", "ja": "待つ、期待する", "note": "Te espero aquí.", "les": "L4・8"}, {"id": "b68", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "estudiar", "ja": "勉強する", "note": "-ar 規則", "les": "L2・4"}, {"id": "b69", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "filmar", "ja": "撮影する", "note": "filmar un vídeo", "les": "L2"}, {"id": "b70", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "fotocopiar", "ja": "コピーする", "note": "-ar 規則", "les": "L3・6"}, {"id": "b71", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "grabar", "ja": "録音する", "note": "grabar el sonido", "les": "L2"}, {"id": "b72", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "hablar", "ja": "話す", "note": "-ar 規則", "les": "L2・4"}, {"id": "b73", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "invitar", "ja": "招待する", "note": "invitar a + 人", "les": "L8・10"}, {"id": "b74", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "lavar", "ja": "洗う", "note": "lavar los platos / la ropa", "les": "L2・8"}, {"id": "b75", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "licuar", "ja": "ミキサーにかける", "note": "licuarlo todo", "les": "L8"}, {"id": "b76", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "limpiar", "ja": "掃除する、片付ける", "note": "limpiar la mesa / la habitación", "les": "L2・8"}, {"id": "b77", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "llamar(se)", "ja": "呼ぶ、電話する／〜という名前だ", "note": "Me llamo ... / llamar por teléfono", "les": "L1・3"}, {"id": "b78", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "llegar", "ja": "着く、到着する", "note": "llegar a casa", "les": "L4・6"}, {"id": "b79", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "llevar", "ja": "持つ、身につけている、〜して（期間）になる", "note": "llevar gafas / ＋期間＋現在分詞", "les": "L2・7・11"}, {"id": "b80", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "llorar", "ja": "泣く", "note": "-ar 規則", "les": "L9"}, {"id": "b81", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "mejorar", "ja": "良くなる、改善する", "note": "va mejorando poco a poco", "les": "L11"}, {"id": "b82", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "montar", "ja": "乗る", "note": "montar en bicicleta / globo", "les": "L11"}, {"id": "b83", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "nadar", "ja": "泳ぐ", "note": "No sé nadar.", "les": "L6・10"}, {"id": "b84", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "necesitar", "ja": "必要とする", "note": "Necesito tu ayuda.", "les": "L8"}, {"id": "b85", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "pasar", "ja": "過ごす、過ぎ去る、起こる", "note": "¿Qué te pasa? / ¡Cómo pasa el tiempo!", "les": "L6・9"}, {"id": "b86", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "pasear", "ja": "散歩する、（犬を）散歩させる", "note": "pasear al perro", "les": "L2・11"}, {"id": "b87", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "pelar", "ja": "皮をむく", "note": "pelar el diente de ajo", "les": "L8"}, {"id": "b88", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "practicar", "ja": "練習する", "note": "practicar el tenis / español", "les": "L3・5"}, {"id": "b89", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "preguntar", "ja": "尋ねる", "note": "-ar 規則", "les": "L6"}, {"id": "b90", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "preparar", "ja": "準備する", "note": "preparar el desayuno", "les": "L3・4"}, {"id": "b91", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "quedar", "ja": "待ち合わせる", "note": "¿Dónde quedamos? / Así quedamos.", "les": "L5・10"}, {"id": "b92", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "regalar", "ja": "プレゼントする", "note": "Le regalo un jersey.", "les": "L7・10"}, {"id": "b93", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "reservar", "ja": "予約する", "note": "reservar una mesa / habitación", "les": "L3・6"}, {"id": "b94", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "sacar", "ja": "撮る、取り出す", "note": "sacar fotos", "les": "L2・6"}, {"id": "b95", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "terminar", "ja": "終わる、終える", "note": "terminar la tarea / el guion", "les": "L3・9・11"}, {"id": "b96", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "tocar", "ja": "触る、（楽器を）弾く", "note": "tocar la guitarra / el piano", "les": "L2・4"}, {"id": "b97", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "tomar", "ja": "飲む、食べる、（乗り物に）乗る", "note": "tomar café / el autobús", "les": "L3・6"}, {"id": "b98", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "trabajar", "ja": "働く、バイトする", "note": "-ar 規則", "les": "L2・3"}, {"id": "b99", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "usar", "ja": "使う", "note": "-ar 規則", "les": "L2・3"}, {"id": "b100", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "viajar", "ja": "旅行する", "note": "-ar 規則", "les": "L2・4"}, {"id": "b101", "deck": "verbs", "sub": "規則活用 -ar 動詞", "es": "visitar", "ja": "訪れる、訪問する", "note": "visitar + 場所 / visitar a + 人", "les": "L3・5"}, {"id": "b102", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "aprender", "ja": "学ぶ、習う", "note": "-er 規則", "les": "L3・4"}, {"id": "b103", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "beber", "ja": "飲む", "note": "-er 規則", "les": "L1・2"}, {"id": "b104", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "comer", "ja": "食べる、（地域により）昼食をとる", "note": "-er 規則", "les": "L2・4"}, {"id": "b105", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "correr", "ja": "走る", "note": "-er 規則", "les": "L3・4"}, {"id": "b106", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "creer", "ja": "思う、信じる", "note": "Creo que sí. / 現分 creyendo", "les": "L4・6"}, {"id": "b107", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "leer", "ja": "読む", "note": "現分 leyendo / 過分 leído", "les": "L2・11"}, {"id": "b108", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "parecer", "ja": "〜のように思われる", "note": "yo: parezco（¿Qué te parece...?）", "les": "L5・10"}, {"id": "b109", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "romper", "ja": "壊す、割る", "note": "過分: roto（不規則）", "les": "L2・11"}, {"id": "b110", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "suspender", "ja": "（試験に）落ちる、不合格になる", "note": "suspender un examen", "les": "L11"}, {"id": "b111", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "abrir", "ja": "開ける", "note": "過分: abierto（不規則）", "les": "L2・11"}, {"id": "b112", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "añadir", "ja": "加える、追加する", "note": "-ir 規則", "les": "L8"}, {"id": "b113", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "asistir", "ja": "出席する、通う", "note": "-ir 規則", "les": "L4"}, {"id": "b114", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "compartir", "ja": "シェアする、共有する", "note": "-ir 規則", "les": "L11"}, {"id": "b115", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "conducir", "ja": "運転する", "note": "yo: conduzco", "les": "L2・10"}, {"id": "b116", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "cubrir", "ja": "覆う", "note": "過分: cubierto（不規則）", "les": "L11"}, {"id": "b117", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "disminuir", "ja": "減少する", "note": "現分: disminuyendo", "les": "L11"}, {"id": "b118", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "escribir", "ja": "書く", "note": "過分: escrito（不規則）", "les": "L1・3・11"}, {"id": "b119", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "freír", "ja": "揚げる", "note": "過分: frito（patatas fritas）", "les": "L11"}, {"id": "b120", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "partir", "ja": "出発する、分ける", "note": "-ir 規則", "les": "L4"}, {"id": "b121", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "recibir", "ja": "受け取る", "note": "-ir 規則", "les": "L4"}, {"id": "b122", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "subir", "ja": "上がる、登る、アップロードする", "note": "subir a 〜 / subir fotos", "les": "L3・4・11"}, {"id": "b123", "deck": "verbs", "sub": "規則活用 -er / -ir 動詞・その他", "es": "vivir", "ja": "住む、生きる", "note": "-ir 規則", "les": "L2・4"}];
+    const STORAGE_KEY = 'buen_camino_flashcards_v1';
+
+    let progress = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) progress = JSON.parse(saved) || {};
+    } catch (e) {
+      progress = {};
+    }
+
+    const state = {
+      view: 'study',
+      deck: 'all',
+      sub: 'all',
+      sprint: false,
+      reverse: false,
+      shuffled: false,
+      queue: [],
+      index: 0,
+      flipped: false,
+      sessionGood: 0,
+      sessionAgain: 0
+    };
+
+    const el = {
+      masteredCount: document.getElementById('masteredCount'),
+      masteredPct: document.getElementById('masteredPct'),
+      progressFill: document.getElementById('progressFill'),
+      cntAll: document.getElementById('cntAll'),
+      cntVocab: document.getElementById('cntVocab'),
+      cntVerbs: document.getElementById('cntVerbs'),
+      cntReview: document.getElementById('cntReview'),
+      tabStudy: document.getElementById('tabStudy'),
+      tabList: document.getElementById('tabList'),
+      subFilter: document.getElementById('subFilter'),
+      btnSprint: document.getElementById('btnSprint'),
+      btnSwap: document.getElementById('btnSwap'),
+      btnShuffle: document.getElementById('btnShuffle'),
+      studyView: document.getElementById('studyView'),
+      listView: document.getElementById('listView'),
+      cardCounter: document.getElementById('cardCounter'),
+      cardScene: document.getElementById('cardScene'),
+      flashcard: document.getElementById('flashcard'),
+      frontSub: document.getElementById('frontSub'),
+      frontLes: document.getElementById('frontLes'),
+      frontStatus: document.getElementById('frontStatus'),
+      frontWord: document.getElementById('frontWord'),
+      backSub: document.getElementById('backSub'),
+      backLes: document.getElementById('backLes'),
+      backStatus: document.getElementById('backStatus'),
+      backWord: document.getElementById('backWord'),
+      backSubWord: document.getElementById('backSubWord'),
+      backNote: document.getElementById('backNote'),
+      btnSpeakFront: document.getElementById('btnSpeakFront'),
+      btnSpeakBack: document.getElementById('btnSpeakBack'),
+      completeCard: document.getElementById('completeCard'),
+      completeTitle: document.getElementById('completeTitle'),
+      completeDesc: document.getElementById('completeDesc'),
+      btnRetryReview: document.getElementById('btnRetryReview'),
+      btnNextSprint: document.getElementById('btnNextSprint'),
+      actionBar: document.getElementById('actionBar'),
+      btnPrev: document.getElementById('btnPrev'),
+      btnAgain: document.getElementById('btnAgain'),
+      btnGood: document.getElementById('btnGood'),
+      searchInput: document.getElementById('searchInput'),
+      statusFilter: document.getElementById('statusFilter'),
+      listCount: document.getElementById('listCount'),
+      listItems: document.getElementById('listItems'),
+      installModal: document.getElementById('installModal'),
+      btnInstallGuide: document.getElementById('btnInstallGuide'),
+      btnCloseInstall: document.getElementById('btnCloseInstall'),
+      resetModal: document.getElementById('resetModal'),
+      btnResetOpen: document.getElementById('btnResetOpen'),
+      btnCancelReset: document.getElementById('btnCancelReset'),
+      btnConfirmReset: document.getElementById('btnConfirmReset'),
+      toast: document.getElementById('toast')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove('show'), 1700);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    function getStatus(id) {
+      return progress[id] || 'new';
+    }
+
+    function speakSpanish(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('このブラウザは音声読み上げに非対応です');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const clean = text.split('/')[0].replace(/（.*?）|\(.*?\)/g, '').trim();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'es-ES';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('音声を再生できませんでした');
+      }
+    }
+
+    function updateCounts() {
+      const total = ALL_CARDS.length;
+      const vocab = ALL_CARDS.filter(c => c.deck === 'vocab').length;
+      const verbs = ALL_CARDS.filter(c => c.deck === 'verbs').length;
+      const mastered = ALL_CARDS.filter(c => getStatus(c.id) === 'mastered').length;
+      const review = ALL_CARDS.filter(c => getStatus(c.id) === 'review').length;
+      const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+      el.masteredCount.textContent = mastered + ' / ' + total;
+      el.masteredPct.textContent = pct + '%';
+      el.progressFill.style.width = pct + '%';
+      el.cntAll.textContent = total;
+      el.cntVocab.textContent = vocab;
+      el.cntVerbs.textContent = verbs;
+      el.cntReview.textContent = review;
+    }
+
+    function populateSubFilter() {
+      const pool = state.deck === 'all'
+        ? ALL_CARDS
+        : state.deck === 'review'
+          ? ALL_CARDS.filter(c => getStatus(c.id) === 'review')
+          : ALL_CARDS.filter(c => c.deck === state.deck);
+      const subs = Array.from(new Set(pool.map(c => c.sub)));
+      const prev = state.sub;
+      el.subFilter.innerHTML = '<option value="all">全カテゴリ (' + pool.length + ')</option>';
+      subs.forEach(s => {
+        const count = pool.filter(c => c.sub === s).length;
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s + ' (' + count + ')';
+        el.subFilter.appendChild(opt);
+      });
+      state.sub = subs.includes(prev) ? prev : 'all';
+      el.subFilter.value = state.sub;
+    }
+
+    function getFilteredPool() {
+      let list = ALL_CARDS.filter(c => {
+        if (state.deck === 'vocab' && c.deck !== 'vocab') return false;
+        if (state.deck === 'verbs' && c.deck !== 'verbs') return false;
+        if (state.deck === 'review' && getStatus(c.id) !== 'review') return false;
+        if (state.sub !== 'all' && c.sub !== state.sub) return false;
+        return true;
+      });
+      return list;
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function rebuildQueue() {
+      let pool = getFilteredPool();
+      if (state.sprint) {
+        // Prioritize unmastered/review cards in 10-card spare-time sprint
+        const unmastered = pool.filter(c => getStatus(c.id) !== 'mastered');
+        const source = unmastered.length >= 10 ? unmastered : pool;
+        pool = shuffleArray(source).slice(0, 10);
+      } else if (state.shuffled) {
+        pool = shuffleArray(pool);
+      }
+      state.queue = pool;
+      state.index = 0;
+      state.flipped = false;
+      state.sessionGood = 0;
+      state.sessionAgain = 0;
+      render();
+    }
+
+    function statusLabel(st) {
+      if (st === 'mastered') return '覚えた';
+      if (st === 'review') return '要復習';
+      return '未学習';
+    }
+
+    function renderStudy() {
+      const total = state.queue.length;
+      if (total === 0) {
+        el.cardScene.classList.add('hidden');
+        el.actionBar.classList.add('hidden');
+        el.completeCard.classList.remove('hidden');
+        el.cardCounter.textContent = '0 / 0';
+        el.completeTitle.textContent = state.deck === 'review' ? '要復習カードはありません' : '該当カードがありません';
+        el.completeDesc.textContent = state.deck === 'review'
+          ? '素晴らしいです！「すべて」や「隙間10問」から他の単語を学習しましょう。'
+          : '別の単語帳またはカテゴリを選んでください。';
+        el.btnRetryReview.classList.add('hidden');
+        el.btnNextSprint.textContent = 'すべてを表示';
+        return;
+      }
+
+      if (state.index >= total) {
+        el.cardScene.classList.add('hidden');
+        el.actionBar.classList.add('hidden');
+        el.completeCard.classList.remove('hidden');
+        el.cardCounter.textContent = total + ' / ' + total + ' 完了';
+        el.completeTitle.textContent = state.sprint ? '隙間10問クリア！' : 'セット完了！';
+        el.completeDesc.textContent = '今回の結果：覚えた ' + state.sessionGood + '語 ／ まだ ' + state.sessionAgain + '語';
+        const revCount = ALL_CARDS.filter(c => getStatus(c.id) === 'review').length;
+        el.btnRetryReview.classList.toggle('hidden', revCount === 0);
+        el.btnNextSprint.textContent = state.sprint ? '次の10問へ' : 'もう1周する';
+        return;
+      }
+
+      el.cardScene.classList.remove('hidden');
+      el.actionBar.classList.remove('hidden');
+      el.completeCard.classList.add('hidden');
+
+      const card = state.queue[state.index];
+      const st = getStatus(card.id);
+      el.cardCounter.textContent = (state.index + 1) + ' / ' + total + (state.sprint ? '（隙間10問）' : '');
+
+      el.frontSub.textContent = card.sub;
+      el.frontLes.textContent = card.les;
+      el.frontStatus.textContent = statusLabel(st);
+      el.frontStatus.className = 'status-dot ' + st;
+
+      el.backSub.textContent = card.sub;
+      el.backLes.textContent = card.les;
+      el.backStatus.textContent = statusLabel(st);
+      el.backStatus.className = 'status-dot ' + st;
+
+      if (!state.reverse) {
+        el.frontWord.textContent = card.es;
+        el.backWord.textContent = card.ja;
+        el.backSubWord.textContent = card.es;
+        el.btnSpeakFront.classList.remove('hidden');
+        el.btnSpeakBack.classList.add('hidden');
+      } else {
+        el.frontWord.textContent = card.ja;
+        el.backWord.textContent = card.es;
+        el.backSubWord.textContent = card.ja;
+        el.btnSpeakFront.classList.add('hidden');
+        el.btnSpeakBack.classList.remove('hidden');
+      }
+      el.backNote.textContent = card.note || '—';
+      el.flashcard.classList.toggle('flipped', state.flipped);
+    }
+
+    function renderList() {
+      const q = el.searchInput.value.trim().toLowerCase();
+      const sf = el.statusFilter.value;
+      const pool = getFilteredPool().filter(c => {
+        const st = getStatus(c.id);
+        if (sf === 'unmastered' && st === 'mastered') return false;
+        if (sf === 'review' && st !== 'review') return false;
+        if (sf === 'mastered' && st !== 'mastered') return false;
+        if (q) {
+          const hay = (c.es + ' ' + c.ja + ' ' + c.note + ' ' + c.sub + ' ' + c.les).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      el.listCount.textContent = '表示中：' + pool.length + ' 語（タップで習得切替）';
+      el.listItems.innerHTML = '';
+
+      if (pool.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'state-card';
+        empty.innerHTML = '<p>条件に合う単語が見つかりませんでした。</p>';
+        el.listItems.appendChild(empty);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      pool.forEach(c => {
+        const st = getStatus(c.id);
+        const row = document.createElement('div');
+        row.className = 'list-row';
+        row.innerHTML =
+          '<div class="list-text">' +
+            '<div class="list-es"></div>' +
+            '<div class="list-ja"></div>' +
+            '<div class="list-note"></div>' +
+          '</div>' +
+          '<div class="list-btns">' +
+            '<button class="mini-audio" type="button" data-speak="' + c.id + '" aria-label="発音">🔊</button>' +
+            '<button class="mini-status ' + st + '" type="button" data-toggle="' + c.id + '">' + statusLabel(st) + '</button>' +
+          '</div>';
+        row.querySelector('.list-es').textContent = c.es;
+        row.querySelector('.list-ja').textContent = c.ja;
+        row.querySelector('.list-note').textContent = c.les + '｜' + c.note;
+        frag.appendChild(row);
+      });
+      el.listItems.appendChild(frag);
+    }
+
+    function render() {
+      updateCounts();
+      el.studyView.classList.toggle('hidden', state.view !== 'study');
+      el.listView.classList.toggle('hidden', state.view !== 'list');
+      el.tabStudy.classList.toggle('active', state.view === 'study');
+      el.tabList.classList.toggle('active', state.view === 'list');
+      el.btnSprint.classList.toggle('on', state.sprint);
+      el.btnShuffle.classList.toggle('on', state.shuffled);
+      el.btnSwap.classList.toggle('on', state.reverse);
+      el.btnSwap.textContent = state.reverse ? '日 → 西' : '西 → 日';
+
+      document.querySelectorAll('.pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.deck === state.deck);
+      });
+
+      if (state.view === 'study') renderStudy();
+      else renderList();
+    }
+
+    function markCurrent(status) {
+      if (state.index >= state.queue.length) return;
+      const card = state.queue[state.index];
+      progress[card.id] = status;
+      saveProgress();
+      if (status === 'mastered') state.sessionGood++;
+      else state.sessionAgain++;
+      state.index++;
+      state.flipped = false;
+      render();
+    }
+
+    // Event listeners
+    el.tabStudy.addEventListener('click', () => { state.view = 'study'; render(); });
+    el.tabList.addEventListener('click', () => { state.view = 'list'; render(); });
+
+    document.querySelectorAll('.pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.deck = btn.dataset.deck;
+        state.sub = 'all';
+        populateSubFilter();
+        rebuildQueue();
+      });
+    });
+
+    el.subFilter.addEventListener('change', () => {
+      state.sub = el.subFilter.value;
+      rebuildQueue();
+    });
+
+    el.btnSprint.addEventListener('click', () => {
+      state.sprint = !state.sprint;
+      rebuildQueue();
+      showToast(state.sprint ? '隙間10問モード ON' : '全カードモードに戻しました');
+    });
+
+    el.btnSwap.addEventListener('click', () => {
+      state.reverse = !state.reverse;
+      state.flipped = false;
+      render();
+    });
+
+    el.btnShuffle.addEventListener('click', () => {
+      state.shuffled = !state.shuffled;
+      rebuildQueue();
+      showToast(state.shuffled ? 'シャッフル ON' : '元の順に戻しました');
+    });
+
+    el.cardScene.addEventListener('click', () => {
+      if (state.index >= state.queue.length) return;
+      state.flipped = !state.flipped;
+      el.flashcard.classList.toggle('flipped', state.flipped);
+    });
+
+    el.btnSpeakFront.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = state.queue[state.index];
+      if (card) speakSpanish(card.es);
+    });
+    el.btnSpeakBack.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = state.queue[state.index];
+      if (card) speakSpanish(card.es);
+    });
+
+    el.btnPrev.addEventListener('click', () => {
+      if (state.index > 0) {
+        state.index--;
+        state.flipped = false;
+        renderStudy();
+      }
+    });
+    el.btnAgain.addEventListener('click', () => markCurrent('review'));
+    el.btnGood.addEventListener('click', () => markCurrent('mastered'));
+
+    el.btnRetryReview.addEventListener('click', () => {
+      state.deck = 'review';
+      state.sub = 'all';
+      state.sprint = false;
+      populateSubFilter();
+      rebuildQueue();
+    });
+    el.btnNextSprint.addEventListener('click', () => {
+      if (state.queue.length === 0) {
+        state.deck = 'all';
+        state.sub = 'all';
+        populateSubFilter();
+      }
+      rebuildQueue();
+    });
+
+    // Touch swipe on card
+    let touchStartX = 0;
+    let touchStartY = 0;
+    el.cardScene.addEventListener('touchstart', e => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    el.cardScene.addEventListener('touchend', e => {
+      if (!e.changedTouches.length || state.index >= state.queue.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx > 0) markCurrent('mastered');
+        else markCurrent('review');
+      }
+    }, { passive: true });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (state.view !== 'study') return;
+      if (!el.installModal.classList.contains('hidden') || !el.resetModal.classList.contains('hidden')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.index < state.queue.length) {
+          state.flipped = !state.flipped;
+          el.flashcard.classList.toggle('flipped', state.flipped);
+        }
+      } else if (e.code === 'ArrowRight') {
+        markCurrent('mastered');
+      } else if (e.code === 'ArrowLeft') {
+        markCurrent('review');
+      }
+    });
+
+    // List view controls
+    el.searchInput.addEventListener('input', renderList);
+    el.statusFilter.addEventListener('change', renderList);
+    el.listItems.addEventListener('click', e => {
+      const speakBtn = e.target.closest('[data-speak]');
+      if (speakBtn) {
+        const card = ALL_CARDS.find(c => c.id === speakBtn.dataset.speak);
+        if (card) speakSpanish(card.es);
+        return;
+      }
+      const toggleBtn = e.target.closest('[data-toggle]');
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggle;
+        const cur = getStatus(id);
+        progress[id] = cur === 'mastered' ? 'review' : 'mastered';
+        saveProgress();
+        updateCounts();
+        renderList();
+      }
+    });
+
+    // Modals
+    el.btnInstallGuide.addEventListener('click', () => el.installModal.classList.remove('hidden'));
+    el.btnCloseInstall.addEventListener('click', () => el.installModal.classList.add('hidden'));
+    el.installModal.addEventListener('click', e => {
+      if (e.target === el.installModal) el.installModal.classList.add('hidden');
+    });
+
+    el.btnResetOpen.addEventListener('click', () => el.resetModal.classList.remove('hidden'));
+    el.btnCancelReset.addEventListener('click', () => el.resetModal.classList.add('hidden'));
+    el.resetModal.addEventListener('click', e => {
+      if (e.target === el.resetModal) el.resetModal.classList.add('hidden');
+    });
+    el.btnConfirmReset.addEventListener('click', () => {
+      progress = {};
+      saveProgress();
+      el.resetModal.classList.add('hidden');
+      populateSubFilter();
+      rebuildQueue();
+      showToast('学習履歴をリセットしました');
+    });
+
+    // Init
+    populateSubFilter();
+    rebuildQueue();
+  </script>
+</body>
+</html>
